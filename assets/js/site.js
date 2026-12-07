@@ -53,6 +53,33 @@
   $$('#menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
 
+
+  /* ---------- now playing: tv player ---------- */
+  const np = $('.np'), tv = $('.tv'), tvv = $('.tv__video');
+  if (np && tvv) {
+    const snd = $('.tv__sound'), prog = $('.tv__prog span');
+    const setSound = (on) => { tvv.muted = !on; snd.setAttribute('aria-pressed', String(on)); snd.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on'); };
+    if (!reduce) vio.observe(tvv); tvv.setAttribute('data-autoplay', '');
+    tvv.addEventListener('play', () => np.classList.add('is-playing'));
+    tvv.addEventListener('pause', () => np.classList.remove('is-playing'));
+    tvv.addEventListener('timeupdate', () => { if (tvv.duration) prog.style.width = (tvv.currentTime / tvv.duration * 100) + '%'; });
+    snd.addEventListener('click', () => { setSound(tvv.muted); const p = tvv.play(); if (p) p.catch(() => {}); });
+    $$('.track').forEach((b) => b.addEventListener('click', () => {
+      $$('.track').forEach((x) => x.classList.toggle('is-on', x === b));
+      tv.classList.remove('is-flip'); void tv.offsetWidth; tv.classList.add('is-flip');
+      setTimeout(() => {
+        tvv.src = b.dataset.src; tvv.poster = b.dataset.poster;
+        $('.tv__title').textContent = b.dataset.title; $('.tv__artist').textContent = b.dataset.artist;
+        setSound(true); const p = tvv.play(); if (p) p.catch(() => { setSound(false); tvv.play().catch(() => {}); });
+      }, 140);
+      if (window.innerWidth < 900) tv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+    lb.addEventListener('close', () => {}); $$('[data-video]').forEach((el) => el.addEventListener('click', () => { tvv.pause(); }));
+  }
+
+  /* ---------- secret channel 00 ---------- */
+  const egg = $('.fl--egg'), ch = $('.ch00');
+  if (egg && ch) { let n = 0, tmr; egg.addEventListener('click', () => { n++; clearTimeout(tmr); tmr = setTimeout(() => { n = 0; }, 1200); if (window.gsap) gsap.fromTo(egg, { scaleY: .8, scaleX: 1.15 }, { scaleY: 1, scaleX: 1, duration: .6, ease: 'elastic.out(1,.35)' }); if (n >= 3) { n = 0; ch.classList.add('is-on'); setTimeout(() => ch.classList.remove('is-on'), 2600); } }); ch.addEventListener('click', () => ch.classList.remove('is-on')); }
   if (!window.gsap || !window.ScrollTrigger) { endLoading(); return; }
   const pins = new Map();
   gsap.registerPlugin(ScrollTrigger);
@@ -203,7 +230,7 @@
   if (hasSplit) {
     $$('[data-split]').forEach((h) => {
       const s = SplitText.create(h, { type: 'words,chars', mask: 'words', charsClass: 'char' });
-      gsap.from(s.chars, { yPercent: 115, rotation: 10, duration: 0.8, ease: 'back.out(2)', stagger: 0.025, scrollTrigger: { trigger: h, start: 'top 85%' } });
+      gsap.from(s.chars, { yPercent: 115, rotation: 10, duration: 0.8, ease: 'back.out(2)', stagger: 0.025, scrollTrigger: { trigger: h, start: 'top 85%', once: true }, onComplete: () => s.revert() });
     });
   }
 
@@ -258,6 +285,13 @@
       .to(m, { scaleY: 1, scaleX: 1, duration: 0.8, ease: 'elastic.out(1,0.35)' }, '>');
   });
   gsap.from('.member figcaption', { opacity: 0, y: 16, stagger: 0.08, duration: 0.6, scrollTrigger: { trigger: '.lineup', start: 'top 60%' } });
+
+
+  /* ---------- now playing entrance ---------- */
+  gsap.from('.tv', { y: 120, rotation: 8, scale: .9, ease: 'none', scrollTrigger: { trigger: '.np', start: 'top 90%', end: 'top 30%', scrub: true } });
+  gsap.from('.np__host', { y: 160, rotation: -14, scale: .6, duration: 1.1, ease: 'elastic.out(1,0.5)', scrollTrigger: { trigger: '.np__stage', start: 'top 70%' } });
+  gsap.from('.track', { x: -40, opacity: 0, stagger: .07, duration: .6, ease: 'power3.out', scrollTrigger: { trigger: '.tracks', start: 'top 85%' } });
+  gsap.from('.np__chips li', { y: 20, opacity: 0, stagger: .05, duration: .5, ease: 'back.out(2)', scrollTrigger: { trigger: '.np__chips', start: 'top 92%' } });
 
   /* ---------- services: rows + cursor preview ---------- */
   gsap.from('.svc__row', { y: 40, opacity: 0, stagger: 0.07, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.svc', start: 'top 82%' } });
