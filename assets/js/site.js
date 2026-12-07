@@ -171,6 +171,7 @@
     .add(() => endLoading())
     .addLabel('hero', '-=0.75');
 
+  if (root.classList.contains('skip-intro')) { gsap.set(['.loader'], { display: 'none' }); }
   heroChars.forEach((c, i) => {
     const t = 'hero+=' + (i * 0.045).toFixed(3);
     intro.to(c, { yPercent: 0, opacity: 1, duration: 0.42, ease: 'power2.in' }, t)
@@ -180,6 +181,7 @@
   intro
     .to(floats, { scale: 1, rotation: 0, duration: 1.2, ease: 'elastic.out(1,0.5)', stagger: 0.09 }, 'hero+=0.35')
     .to(['.hero__eyebrow', '.hero__lede', '.hero__ctas > *', '.hero__scroll'], { y: 0, opacity: 1, duration: 0.8, stagger: 0.08 }, 'hero+=0.5');
+  if (root.classList.contains('skip-intro')) { intro.seek('hero-=0.05'); endLoading(); }
 
   /* idle float + mouse depth (different transform channels so they stack) */
   floats.forEach((f, i) => {
@@ -283,6 +285,10 @@
   gsap.from('.np__host', { y: 160, rotation: -14, scale: .6, duration: 1.1, ease: 'elastic.out(1,0.5)', scrollTrigger: { trigger: '.np__stage', start: 'top 70%' } });
   gsap.from('.track', { x: -40, opacity: 0, stagger: .07, duration: .6, ease: 'power3.out', scrollTrigger: { trigger: '.tracks', start: 'top 85%' } });
   gsap.from('.np__chips li', { y: 20, opacity: 0, stagger: .05, duration: .5, ease: 'back.out(2)', scrollTrigger: { trigger: '.np__chips', start: 'top 92%' } });
+
+  /* ---------- late night guide ---------- */
+  gsap.from('.guide__row', { x: 60, opacity: 0, stagger: 0.07, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.guide__list', start: 'top 80%' } });
+  gsap.from('.guide__host', { y: 120, rotation: 12, scale: .6, duration: 1.1, ease: 'elastic.out(1,0.5)', scrollTrigger: { trigger: '.guide__head', start: 'top 70%' } });
 
   /* ---------- services: rows + cursor preview ---------- */
   gsap.from('.svc__row', { y: 40, opacity: 0, stagger: 0.07, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.svc', start: 'top 82%' } });
