@@ -134,15 +134,6 @@
 
   /* ---------- cursor + magnetic buttons ---------- */
   if (fine) {
-    const cur = $('.cursor'), label = $('.cursor__label');
-    const cx = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' });
-    const cy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
-    window.addEventListener('pointermove', (e) => { cur.classList.add('is-on'); cx(e.clientX); cy(e.clientY); }, { passive: true });
-    document.addEventListener('pointerleave', () => cur.classList.remove('is-on'));
-    $$('[data-cursor]').forEach((el) => {
-      el.addEventListener('pointerenter', () => { label.textContent = el.dataset.cursor; cur.classList.add('is-big'); });
-      el.addEventListener('pointerleave', () => cur.classList.remove('is-big'));
-    });
     $$('[data-magnetic]').forEach((el) => {
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();

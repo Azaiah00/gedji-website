@@ -69,13 +69,13 @@ html.no-js body.is-loading{overflow:auto}
 /* progress + cursor */
 .progress{position:fixed;left:0;right:0;top:0;height:4px;z-index:120;pointer-events:none}
 .progress span{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--coral),var(--lemon),var(--mint),var(--sky),var(--grape))}
-.cursor{position:fixed;left:0;top:0;z-index:250;pointer-events:none;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--coral);
-  display:grid;place-items:center;opacity:0;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background-color .3s,opacity .3s;mix-blend-mode:normal}
-.cursor__label{font-weight:800;font-size:.8rem;letter-spacing:.04em;color:var(--ink);opacity:0;transition:opacity .2s}
-.cursor.is-on{opacity:1}
-.cursor.is-big{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--lemon)}
-.cursor.is-big .cursor__label{opacity:1}
-@media (hover:none),(pointer:coarse){.cursor{display:none}}
+/* custom cursors: chunky toy arrow, lemon "click" arrow on anything clickable, play button over videos */
+@media (hover:hover) and (pointer:fine){
+  html,body{cursor:url("../img/cursor/arrow.svg") 4 3,auto}
+  html a,html button,html [role="button"],html label,html select,html summary,html .fl--egg,html .field--chips span{cursor:url("../img/cursor/hand.svg") 4 4,pointer}
+  html [data-cursor],html .reel__frame,html .card__media,html .phone{cursor:url("../img/cursor/play.svg") 27 27,pointer}
+  html input,html textarea{cursor:text}
+}
 
 /* nav */
 .nav{position:fixed;left:0;right:0;top:0;z-index:100;display:flex;align-items:center;gap:1.5rem;padding:1.1rem var(--pad);color:var(--fg);transition:transform .45s var(--ease),color .5s}
