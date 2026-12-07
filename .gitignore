@@ -1,0 +1,6 @@
+_work/
+.DS_Store
+Thumbs.db
+node_modules/
+.netlify/
+*.zip
