@@ -290,22 +290,8 @@
   gsap.from('.guide__row', { x: 60, opacity: 0, stagger: 0.07, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.guide__list', start: 'top 80%' } });
   gsap.from('.guide__host', { y: 120, rotation: 12, scale: .6, duration: 1.1, ease: 'elastic.out(1,0.5)', scrollTrigger: { trigger: '.guide__head', start: 'top 70%' } });
 
-  /* ---------- services: rows + cursor preview ---------- */
+  /* ---------- services: rows (hosts pop up on hover via CSS) ---------- */
   gsap.from('.svc__row', { y: 40, opacity: 0, stagger: 0.07, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: '.svc', start: 'top 82%' } });
-  if (fine) {
-    const pv = $('.svc__preview'), pvv = $('video', pv);
-    const px = gsap.quickTo(pv, 'x', { duration: 0.55, ease: 'power3' }), py = gsap.quickTo(pv, 'y', { duration: 0.55, ease: 'power3' });
-    $('.svc').addEventListener('pointermove', (e) => { px(e.clientX + 24); py(e.clientY - 120); }, { passive: true });
-    $$('.svc__row').forEach((row) => {
-      row.addEventListener('pointerenter', () => {
-        const src = row.dataset.preview;
-        if (!pvv.src.endsWith(src)) { pvv.src = src; }
-        const p = pvv.play(); if (p) p.catch(() => {});
-        gsap.to(pv, { opacity: 1, scale: 1, rotation: gsap.utils.random(-4, 4), duration: 0.5, ease: 'back.out(2)' });
-      });
-      row.addEventListener('pointerleave', () => gsap.to(pv, { opacity: 0, scale: 0.6, duration: 0.3, ease: 'power2.in', onComplete: () => pvv.pause() }));
-    });
-  }
 
   /* ---------- process: stacking cards ---------- */
   const steps = $$('.step');

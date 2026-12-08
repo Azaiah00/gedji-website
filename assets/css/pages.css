@@ -235,3 +235,4 @@
 .u{text-decoration:underline;text-underline-offset:4px;font-weight:700}
 .svc__row[data-href]{cursor:inherit}
 @media (hover:hover) and (pointer:fine){html .svc__row[data-href]{cursor:url("../img/cursor/hand.svg") 4 4,pointer}}
+@media (min-width:901px){.svc__row p{padding-right:7rem}}
